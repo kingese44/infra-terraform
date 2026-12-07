@@ -1,0 +1,22 @@
+name: Infrastructure
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["terraform/**", ".github/workflows/**"]
+
+jobs:
+  terraform:
+    permissions:
+      contents: read
+      id-token: write
+    uses: kingese44/pipeline-templates/.github/workflows/terraform.yml@main
+    with:
+      working-directory: terraform
+      apply: false
+      azure-client-id: ${{ vars.AZURE_CLIENT_ID }}
+      azure-tenant-id: ${{ vars.AZURE_TENANT_ID }}
+      azure-subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      backend-resource-group: ${{ vars.TFSTATE_RESOURCE_GROUP }}
+      backend-storage-account: ${{ vars.TFSTATE_STORAGE_ACCOUNT }}
+      backend-key: platform.tfstate
