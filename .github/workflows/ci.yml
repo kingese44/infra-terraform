@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: [main]
     paths: ["terraform/**", ".github/workflows/**"]
+  push:
+    branches: [main]
+    paths: ["terraform/**", ".github/workflows/**"]
 
 jobs:
   terraform:
@@ -13,7 +16,8 @@ jobs:
     uses: kingese44/pipeline-templates/.github/workflows/terraform.yml@main
     with:
       working-directory: terraform
-      apply: false
+      apply: ${{ github.event_name == 'push' }}
+      approval-environment: production
       azure-client-id: ${{ vars.AZURE_CLIENT_ID }}
       azure-tenant-id: ${{ vars.AZURE_TENANT_ID }}
       azure-subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
